@@ -53,23 +53,23 @@ Você é o meu lugar favorito no mundo. Hoje, amanhã e pelo tempo que durar.`,
   photos: [
     {
       id: "foto-1",
-      src: "/foto1.jpg",
+      src: "./foto1.jpg",
       caption: "Nós dois ❤️",
     },
     {
       id: "foto-2",
-      src: "/foto2.jpg",
+      src: "./foto2.jpg",
       caption: "Cada momento ao seu lado",
     },
     {
       id: "foto-3",
-      src: "/foto3.jpg",
+      src: "./foto3.jpg",
       caption: "Meu lugar favorito",
     },
     {
       id: "foto-4",
-      src: "/foto4.jpg",
-      caption: "Pelo tempo que durar ✨",
+      src: "./foto4.jpg",
+      caption: "Pelo tempo que durar ✨"
     },
   ],
 };
