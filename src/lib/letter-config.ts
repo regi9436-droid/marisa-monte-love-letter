@@ -43,7 +43,7 @@ Eu sei que a correria do meu dia a dia às vezes faz parecer que eu não demonst
 Mesmo quando a gente está distante, eu quero que você se sinta muito amado por mim. Por onde você for, lembre de mim e se cuide direitinho — nada de fazer nenhuma doideira ou loucura por aí, viu? 🫂
 
 Saiba que aqui tem alguém esperando por você, contando os momentos para matar a saudade com os seus abraços, os seus beijos e todas as suas falas. Quero que, mesmo longe, você sinta como se eu estivesse bem aí pertinho, ouvindo cada fala minha, cada risada minha e cada abraço meu.`,
-  closing: "do seu amor,",
+  closing: "Para sempre sua,",
   signature: "Do seu amor",
   topBadges: "❤️  💞  💌  💕  ❤️",
   bottomBadges: "💖  🫂  💋",
