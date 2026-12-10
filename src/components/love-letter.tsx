@@ -16,7 +16,8 @@ import {
 } from "@/lib/letter-config";
 import { cn } from "@/lib/utils";
 
-const BACKGROUND_AUDIO_SRC = "./Coldplay%20-%20Yellow%20(Instrumental_Visualiser).mp3";
+const BACKGROUND_AUDIO_SRC = "./yellow.mp3";
+
 
 const particles = [
   { left: 4, delay: -2, duration: 15, size: 17 },
