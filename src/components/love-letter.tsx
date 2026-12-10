@@ -5,15 +5,11 @@ import {
   Music2,
   RotateCcw,
   Sparkles,
-  WandSparkles,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { LetterEditor } from "@/components/letter-editor";
 import {
   DEFAULT_LETTER,
-  LETTER_STORAGE_KEY,
-  normalizeLetterConfig,
   type LetterConfig,
 } from "@/lib/letter-config";
 import { cn } from "@/lib/utils";
@@ -313,28 +309,13 @@ function OpenLetter({ config, onClose }: OpenLetterProps) {
 }
 
 export function LoveLetter() {
-  const [config, setConfig] = useState<LetterConfig>(DEFAULT_LETTER);
-  const [draft, setDraft] = useState<LetterConfig>(DEFAULT_LETTER);
+  const config = DEFAULT_LETTER;
   const [stage, setStage] = useState<"closed" | "opening" | "open">("closed");
-  const [editorOpen, setEditorOpen] = useState(false);
-  const [savedNotice, setSavedNotice] = useState(false);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(LETTER_STORAGE_KEY);
-      if (saved) {
-        const restored = normalizeLetterConfig(JSON.parse(saved));
-        setConfig(restored);
-        setDraft(restored);
-      }
-    } catch {
-      localStorage.removeItem(LETTER_STORAGE_KEY);
-    }
     return () => {
       if (openTimer.current) clearTimeout(openTimer.current);
-      if (noticeTimer.current) clearTimeout(noticeTimer.current);
     };
   }, []);
 
@@ -351,26 +332,6 @@ export function LoveLetter() {
     if (openTimer.current) clearTimeout(openTimer.current);
     setStage("closed");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function openEditor() {
-    setDraft(config);
-    setEditorOpen(true);
-  }
-
-  function saveLetter(nextConfig: LetterConfig) {
-    const normalized = normalizeLetterConfig(nextConfig);
-    try {
-      localStorage.setItem(LETTER_STORAGE_KEY, JSON.stringify(normalized));
-      setConfig(normalized);
-      setDraft(normalized);
-      setSavedNotice(true);
-      if (noticeTimer.current) clearTimeout(noticeTimer.current);
-      noticeTimer.current = setTimeout(() => setSavedNotice(false), 3500);
-      return true;
-    } catch {
-      return false;
-    }
   }
 
   return (
@@ -395,14 +356,6 @@ export function LoveLetter() {
               <span className="hidden sm:inline">Nossa música</span>
             </a>
           )}
-          <button
-            type="button"
-            onClick={openEditor}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-love-accent px-3.5 text-[10px] font-bold uppercase tracking-wider text-love-accent-foreground shadow-love-button transition hover:-translate-y-0.5 hover:bg-love-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-love-accent focus-visible:ring-offset-2 sm:px-4"
-          >
-            <WandSparkles className="size-4" aria-hidden="true" />
-            Personalizar
-          </button>
         </div>
       </header>
 
@@ -411,24 +364,6 @@ export function LoveLetter() {
       ) : (
         <Envelope config={config} opening={stage === "opening"} onOpen={openLetter} />
       )}
-
-      {savedNotice && (
-        <div
-          role="status"
-          className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-love-accent px-5 py-3 text-[11px] font-bold text-love-accent-foreground shadow-love-button"
-        >
-          <Heart className="size-3.5 fill-current" aria-hidden="true" />
-          Sua carta foi salva neste aparelho
-        </div>
-      )}
-
-      <LetterEditor
-        open={editorOpen}
-        onOpenChange={setEditorOpen}
-        draft={draft}
-        onDraftChange={setDraft}
-        onSave={saveLetter}
-      />
     </div>
   );
 }
