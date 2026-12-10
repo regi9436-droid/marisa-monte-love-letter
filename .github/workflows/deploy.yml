@@ -23,9 +23,22 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npx vite build --base=/marisa-monte-love-letter/
+      - name: Localizar pasta compilada
+        id: find-dist
+        run: |
+          if [ -f "dist/client/index.html" ]; then
+            echo "dir=dist/client" >> $GITHUB_OUTPUT
+          elif [ -f "dist/index.html" ]; then
+            echo "dir=dist" >> $GITHUB_OUTPUT
+          elif [ -f "build/index.html" ]; then
+            echo "dir=build" >> $GITHUB_OUTPUT
+          else
+            OUT=$(find . -maxdepth 3 -name "index.html" -not -path "./index.html" -not -path "./node_modules/*" | head -n 1 | xargs dirname)
+            echo "dir=$OUT" >> $GITHUB_OUTPUT
+          fi
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ steps.find-dist.outputs.dir }}
       - id: deployment
         uses: actions/deploy-pages@v4
