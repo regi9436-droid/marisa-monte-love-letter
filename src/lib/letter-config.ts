@@ -44,32 +44,32 @@ Mesmo quando a gente está distante, eu quero que você se sinta muito amado por
 
 Saiba que aqui tem alguém esperando por você, contando os momentos para matar a saudade com os seus abraços, os seus beijos e todas as suas falas. Quero que, mesmo longe, você sinta como se eu estivesse bem aí pertinho, ouvindo cada fala minha, cada risada minha e cada abraço meu.`,
   closing: "do seu amor,",
-  signature: "Gege",
-  topBadges: "❤️  💕  ✨  💕  ❤️",
+  signature: "Do seu amor",
+  topBadges: "❤️  💞  💌  💕  ❤️",
   bottomBadges: "💖  🫂  💋",
   songTitle: "Pelo Tempo Que Durar",
   songArtist: "Marisa Monte",
-  songUrl: "https://www.youtube.com/watch?v=xyRYYS1qnKA",
+  songUrl: "https://youtu.be/iy_pSTFUvJE?is=xehfwSoq8IEHOAZU",
   photos: [
     {
       id: "foto-1",
-      src: "./foto1.jpg",
-      caption: "Nós dois ❤️",
+      src: "./IMG_20250803_221506.jpg",
+      caption: "Nossa primeira fotinha 😅",
     },
     {
       id: "foto-2",
-      src: "./foto2.jpg",
-      caption: "Cada momento ao seu lado",
+      src: "./IMG-20260131-WA0010~2.jpg",
+      caption: "Eu demonstrando meu amor, coisa rara né?",
     },
     {
       id: "foto-3",
-      src: "./foto3.jpg",
-      caption: "Meu lugar favorito",
+      src: "./IMG_20260613_165616089_HDR.jpg",
+      caption: "Nós no Caparaó 🧀🍷",
     },
     {
       id: "foto-4",
-      src: "./foto4.jpg",
-      caption: "Pelo tempo que durar ✨",
+      src: "./IMG_20260725_010020889.jpg",
+      caption: "Nós dois ♥️",
     },
   ],
 };
