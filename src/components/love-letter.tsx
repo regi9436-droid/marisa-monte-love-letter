@@ -5,6 +5,8 @@ import {
   Music2,
   RotateCcw,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -13,6 +15,8 @@ import {
   type LetterConfig,
 } from "@/lib/letter-config";
 import { cn } from "@/lib/utils";
+
+const BACKGROUND_AUDIO_SRC = "./Coldplay%20-%20Yellow%20(Instrumental_Visualiser).mp3";
 
 const particles = [
   { left: 4, delay: -2, duration: 15, size: 17 },
@@ -76,7 +80,7 @@ function Brand() {
         <Heart className="size-4 fill-current" aria-hidden="true" />
       </span>
       <span className="hidden leading-none min-[360px]:block">
-        <span className="block font-handwritten text-xl font-bold">G + V</span>
+        <span className="block font-handwritten text-xl font-bold">R♥️V</span>
         <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[0.2em] opacity-60">
           nossa história
         </span>
@@ -143,7 +147,7 @@ function Envelope({ config, opening, onOpen }: EnvelopeProps) {
             </span>
             <span className="envelope-flap absolute inset-0 z-30 bg-envelope-flap shadow-md" />
             <span className="absolute left-4 top-4 z-40 font-display text-[10px] font-semibold italic text-envelope-ink/40">
-              G ♥ V
+              R♥️V
             </span>
           </span>
 
@@ -178,9 +182,10 @@ function Envelope({ config, opening, onOpen }: EnvelopeProps) {
 interface OpenLetterProps {
   config: LetterConfig;
   onClose: () => void;
+  onPauseBackground: () => void;
 }
 
-function OpenLetter({ config, onClose }: OpenLetterProps) {
+function OpenLetter({ config, onClose, onPauseBackground }: OpenLetterProps) {
   const paragraphs = config.body.split(/\n\s*\n/).filter(Boolean);
 
   return (
@@ -287,6 +292,7 @@ function OpenLetter({ config, onClose }: OpenLetterProps) {
             href={config.songUrl}
             target="_blank"
             rel="noreferrer"
+            onClick={onPauseBackground}
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-love-accent px-4 py-3 text-[11px] font-bold text-love-accent-foreground transition hover:-translate-y-0.5 hover:bg-love-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-love-accent focus-visible:ring-offset-2 sm:mt-0 sm:w-auto"
           >
             Ouvir no YouTube <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -311,16 +317,47 @@ function OpenLetter({ config, onClose }: OpenLetterProps) {
 export function LoveLetter() {
   const config = DEFAULT_LETTER;
   const [stage, setStage] = useState<"closed" | "opening" | "open">("closed");
+  const [isPlayingBg, setIsPlayingBg] = useState(false);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bgAudioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     return () => {
       if (openTimer.current) clearTimeout(openTimer.current);
+      if (bgAudioRef.current) {
+        bgAudioRef.current.pause();
+      }
     };
   }, []);
 
+  function startBackgroundAudio() {
+    const audio = bgAudioRef.current;
+    if (!audio) return;
+    audio.volume = 0.45;
+    audio
+      .play()
+      .then(() => setIsPlayingBg(true))
+      .catch(() => setIsPlayingBg(false));
+  }
+
+  function pauseBackgroundAudio() {
+    const audio = bgAudioRef.current;
+    if (!audio) return;
+    audio.pause();
+    setIsPlayingBg(false);
+  }
+
+  function toggleBackgroundAudio() {
+    if (isPlayingBg) {
+      pauseBackgroundAudio();
+    } else {
+      startBackgroundAudio();
+    }
+  }
+
   function openLetter() {
     if (stage !== "closed") return;
+    startBackgroundAudio();
     setStage("opening");
     openTimer.current = setTimeout(() => {
       setStage("open");
@@ -330,6 +367,7 @@ export function LoveLetter() {
 
   function closeLetter() {
     if (openTimer.current) clearTimeout(openTimer.current);
+    pauseBackgroundAudio();
     setStage("closed");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -339,28 +377,56 @@ export function LoveLetter() {
       data-theme={config.theme}
       className="love-letter-app relative min-h-svh overflow-x-hidden bg-scene font-sans text-scene-foreground"
     >
+      <audio
+        ref={bgAudioRef}
+        src={BACKGROUND_AUDIO_SRC}
+        loop
+        preload="auto"
+        onPlay={() => setIsPlayingBg(true)}
+        onPause={() => setIsPlayingBg(false)}
+      />
+
       <AmbientScene config={config} />
 
       <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-7">
         <Brand />
         <div className="flex items-center gap-2">
           {stage === "open" && (
-            <a
-              href={config.songUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Ouvir ${config.songTitle}`}
-              className="grid size-10 place-items-center rounded-full border border-love-border bg-paper/70 text-love-accent shadow-sm backdrop-blur-md transition hover:bg-paper sm:flex sm:w-auto sm:gap-2 sm:px-4 sm:text-[10px] sm:font-bold sm:uppercase sm:tracking-wider"
-            >
-              <Music2 className="size-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Nossa música</span>
-            </a>
+            <>
+              <button
+                type="button"
+                onClick={toggleBackgroundAudio}
+                aria-label={isPlayingBg ? "Pausar som de fundo" : "Tocar som de fundo"}
+                className="grid size-10 place-items-center rounded-full border border-love-border bg-paper/70 text-love-accent shadow-sm backdrop-blur-md transition hover:bg-paper"
+              >
+                {isPlayingBg ? (
+                  <Volume2 className="size-4" aria-hidden="true" />
+                ) : (
+                  <VolumeX className="size-4" aria-hidden="true" />
+                )}
+              </button>
+              <a
+                href={config.songUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={pauseBackgroundAudio}
+                aria-label={`Ouvir ${config.songTitle}`}
+                className="grid size-10 place-items-center rounded-full border border-love-border bg-paper/70 text-love-accent shadow-sm backdrop-blur-md transition hover:bg-paper sm:flex sm:w-auto sm:gap-2 sm:px-4 sm:text-[10px] sm:font-bold sm:uppercase sm:tracking-wider"
+              >
+                <Music2 className="size-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Nossa música</span>
+              </a>
+            </>
           )}
         </div>
       </header>
 
       {stage === "open" ? (
-        <OpenLetter config={config} onClose={closeLetter} />
+        <OpenLetter
+          config={config}
+          onClose={closeLetter}
+          onPauseBackground={pauseBackgroundAudio}
+        />
       ) : (
         <Envelope config={config} opening={stage === "opening"} onOpen={openLetter} />
       )}
