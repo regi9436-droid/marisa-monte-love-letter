@@ -26,11 +26,11 @@ export interface LetterConfig {
   photos: LetterPhoto[];
 }
 
-export const LETTER_STORAGE_KEY = "carta-para-vitor-v1";
+export const LETTER_STORAGE_KEY = "carta-para-vitor-v2";
 
 export const DEFAULT_LETTER: LetterConfig = {
-  theme: "hearts",
-  font: "serif",
+  theme: "hearts", // Opções: "hearts" | "vintage" | "night" | "minimal"
+  font: "handwritten", // Opções: "handwritten" | "serif" | "sans"
   floatingHearts: true,
   particleIntensity: 55,
   recipient: "Vitor",
@@ -43,14 +43,35 @@ Eu amo a vida que a gente inventa nas coisas simples. Nas conversas que fazem a 
 Se eu pudesse escolher de novo, entre todos os caminhos possíveis, eu ainda escolheria o que me leva até você. Que a gente continue se encontrando todos os dias, mesmo nos dias difíceis, e nunca perca a delicadeza de cuidar do nosso amor.
 
 Você é o meu lugar favorito no mundo. Hoje, amanhã e pelo tempo que durar.`,
-  closing: "Com todo o meu amor,",
+  closing: "do seu amor,",
   signature: "Gege",
   topBadges: "❤️  💕  ✨  💕  ❤️",
   bottomBadges: "💖  🫂  💋",
   songTitle: "Pelo Tempo Que Durar",
   songArtist: "Marisa Monte",
   songUrl: "https://www.youtube.com/watch?v=xyRYYS1qnKA",
-  photos: [],
+  photos: [
+    {
+      id: "foto-1",
+      src: "/foto1.jpg",
+      caption: "Nós dois ❤️",
+    },
+    {
+      id: "foto-2",
+      src: "/foto2.jpg",
+      caption: "Cada momento ao seu lado",
+    },
+    {
+      id: "foto-3",
+      src: "/foto3.jpg",
+      caption: "Meu lugar favorito",
+    },
+    {
+      id: "foto-4",
+      src: "/foto4.jpg",
+      caption: "Pelo tempo que durar ✨",
+    },
+  ],
 };
 
 const themes: LetterTheme[] = ["hearts", "vintage", "night", "minimal"];
@@ -83,7 +104,9 @@ export function normalizeLetterConfig(value: unknown): LetterConfig {
             typeof photo === "object" &&
             typeof photo.id === "string" &&
             typeof photo.src === "string" &&
-            (photo.src.startsWith("data:image/") || photo.src.startsWith("https://")),
+            (photo.src.startsWith("data:image/") ||
+              photo.src.startsWith("https://") ||
+              photo.src.startsWith("/")),
           ),
         )
         .slice(0, 4)
@@ -92,7 +115,7 @@ export function normalizeLetterConfig(value: unknown): LetterConfig {
           src: photo.src,
           caption: typeof photo.caption === "string" ? photo.caption.slice(0, 120) : "",
         }))
-    : [];
+    : DEFAULT_LETTER.photos;
 
   return {
     theme: themes.includes(input.theme as LetterTheme)
@@ -124,6 +147,6 @@ export function normalizeLetterConfig(value: unknown): LetterConfig {
     songTitle: text(input.songTitle, DEFAULT_LETTER.songTitle, 120),
     songArtist: text(input.songArtist, DEFAULT_LETTER.songArtist, 120),
     songUrl: safeUrl(input.songUrl),
-    photos,
+    photos: photos.length > 0 ? photos : DEFAULT_LETTER.photos,
   };
 }
