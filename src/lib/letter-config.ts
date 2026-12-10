@@ -29,20 +29,20 @@ export interface LetterConfig {
 export const LETTER_STORAGE_KEY = "carta-para-vitor-v2";
 
 export const DEFAULT_LETTER: LetterConfig = {
-  theme: "hearts", // Opções: "hearts" | "vintage" | "night" | "minimal"
-  font: "handwritten", // Opções: "handwritten" | "serif" | "sans"
+  theme: "hearts",
+  font: "handwritten",
   floatingHearts: true,
   particleIntensity: 55,
   recipient: "Vitor",
   eyebrow: "Para sempre, nós dois",
   greeting: "Meu amor, Vitor...",
-  body: `Tem gente que chega de mansinho e, sem pedir licença, transforma tudo. Você chegou assim na minha vida: trouxe cor para os dias comuns e um jeito novo de chamar o mundo de nosso.
+  body: `Vitor, escrevo essa carta para você não esquecer o quanto você é amado por mim. ❤️
 
-Eu amo a vida que a gente inventa nas coisas simples. Nas conversas que fazem a hora passar sem pressa, nas risadas que só nós entendemos e no carinho que cabe até num olhar.
+Eu sei que a correria do meu dia a dia às vezes faz parecer que eu não demonstro tanto, e que em alguns momentos eu acabo não tendo toda a paciência do mundo na hora de saber lidar com você. Mas é só o meu jeito mais fechada e simplona de ser, e eu não nego isso. Mesmo assim, quero que você sinta o quanto eu te amo. 🥺
 
-Se eu pudesse escolher de novo, entre todos os caminhos possíveis, eu ainda escolheria o que me leva até você. Que a gente continue se encontrando todos os dias, mesmo nos dias difíceis, e nunca perca a delicadeza de cuidar do nosso amor.
+Mesmo quando a gente está distante, eu quero que você se sinta muito amado por mim. Por onde você for, lembre de mim e se cuide direitinho — nada de fazer nenhuma doideira ou loucura por aí, viu? 🫂
 
-Você é o meu lugar favorito no mundo. Hoje, amanhã e pelo tempo que durar.`,
+Saiba que aqui tem alguém esperando por você, contando os momentos para matar a saudade com os seus abraços, os seus beijos e todas as suas falas. Quero que, mesmo longe, você sinta como se eu estivesse bem aí pertinho, ouvindo cada fala minha, cada risada minha e cada abraço meu.`,
   closing: "do seu amor,",
   signature: "Gege",
   topBadges: "❤️  💕  ✨  💕  ❤️",
@@ -69,7 +69,7 @@ Você é o meu lugar favorito no mundo. Hoje, amanhã e pelo tempo que durar.`,
     {
       id: "foto-4",
       src: "./foto4.jpg",
-      caption: "Pelo tempo que durar ✨"
+      caption: "Pelo tempo que durar ✨",
     },
   ],
 };
@@ -106,6 +106,7 @@ export function normalizeLetterConfig(value: unknown): LetterConfig {
             typeof photo.src === "string" &&
             (photo.src.startsWith("data:image/") ||
               photo.src.startsWith("https://") ||
+              photo.src.startsWith("./") ||
               photo.src.startsWith("/")),
           ),
         )
